@@ -56,13 +56,11 @@ h1{color:#ffd700;font-size:20px;margin:0 0 10px}
   transform-origin:center center;
 }
 
-/* Վարդագույն զգեստի նրբագեղ շարժումներ */
 .act-p0{transform:scaleY(0.82) translateY(12px) rotate(4deg)!important}
 .act-p1{transform:rotateY(360deg) scale(1.05)!important}
 .act-p2{transform:translateX(-18px) rotate(-8deg) translateY(-6px)!important}
 .act-p3{transform:translateY(-18px) rotateY(180deg) scale(1.06)!important}
 
-/* Կարմիր զգեստի հրացանակիրային շարժումներ */
 .act-r0{transform:translateY(-26px) scale(1.06)!important}
 .act-r1{transform:rotate(-14deg) translateX(12px) scale(1.05)!important}
 .act-r2{transform:rotateY(360deg) translateY(-14px) scale(1.07)!important}
@@ -187,7 +185,7 @@ h1{color:#ffd700;font-size:20px;margin:0 0 10px}
     <div style="font-size:46px;margin:8px 0">👑💃⚔️🌹</div>
     <p style="font-size:15px;line-height:1.5">«Բոլորը մեկի, մեկը՝ բոլորի համար»։ Ամբողջ դահլիճը հոտնկայս ծափահարում է քեզ։ Այսօր քո մանկության երազանքն իրականացավ՝ դու փայլեցիր թագավորական բեմում։</p>
     <p style="color:#ffd700;font-weight:700;margin-top:12px">Շնորհավոր Ամանոր, քո Secret Santa-ից 🎅✨</p>
-    <button class="btn" onclick="location.reload()">🔄 Փորձել մյուս զգեստով</button>
+    <button class="btn" onclick="resetGame()">🔄 Փորձել մյուս զգեստով</button>
   </div>
 </div>
 
@@ -230,13 +228,21 @@ function go(){
   document.getElementById('sk').setAttribute('fill',cfg.d==='red'?'url(#rd)':'url(#pk)');
   document.getElementById('shL').setAttribute('fill',cfg.s);
   document.getElementById('shR').setAttribute('fill',cfg.s);
-  if(cfg.m==='sword'){document.getElementById('swd').style.display='block';document.getElementById('msk').style.display='none'}
+  
+  if(cfg.m==='sword'){
+    document.getElementById('swd').style.display='block';
+    document.getElementById('msk').style.display='none';
+  } else {
+    document.getElementById('swd').style.display='none';
+    document.getElementById('msk').style.display='block';
+  }
   
   const curStyle=styles[cfg.d];
   for(let i=0;i<4;i++){document.getElementById('b-'+i).innerText=curStyle.btns[i]}
   document.getElementById('ph').innerText=(cfg.d==='red')?'Մաս 1․ Հրացանակիր':'Մաս 1․ Վալս';
 
-  document.getElementById('bgm').play().catch(()=>{});
+  const bgm=document.getElementById('bgm');
+  if(bgm.paused) bgm.play().catch(()=>{});
   nxt();
 }
 function nxt(){
@@ -268,10 +274,42 @@ function mv(idx){
     g.classList.remove(cls);
     busy=false;
     if(st>=24){
+function mv(idx){
+  if(busy)return;
+  busy=true;
+  beep();
+  cmb=(idx===exp)?cmb+1:0;
+  st++;
+  document.getElementById('cnt').innerText=`Քայլ՝ ${st} / 24`;
+  document.getElementById('cmb').innerText=`Կոմբո՝ ${cmb}🔥`;
+  document.getElementById('prg').style.width=`${(st/24)*100}%`;
+  if(st>12)document.getElementById('ph').innerText='Մաս 2․ Գլխավոր շոու';
+  
+  const cls='act-'+styles[cfg.d].prefix+idx;
+  const g=document.getElementById('girl'),a=document.getElementById('aud');
+  g.classList.add(cls);
+  a.classList.remove('aud-jump');void a.offsetWidth;a.classList.add('aud-jump');
+  sparks();
+  
+  setTimeout(()=>{
+    g.classList.remove(cls);
+    busy=false;
+    if(st>=24){
       document.getElementById('s2').classList.add('hide');
       document.getElementById('s3').classList.remove('hide');
     }else nxt();
   },900);
 }
+
+function resetGame(){
+  beep();
+  st=0;cmb=0;exp=-1;busy=false;
+  document.getElementById('cnt').innerText='Քայլ՝ 0 / 24';
+  document.getElementById('cmb').innerText='Կոմբո՝ 0🔥';
+  document.getElementById('prg').style.width='0%';
+  document.getElementById('s3').classList.add('hide');
+  document.getElementById('s1').classList.remove('hide');
+}
 </script>
 </body>
+</html>
