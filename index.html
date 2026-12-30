@@ -25,14 +25,22 @@ h1{color:#ffd700;font-size:20px;margin:0 0 10px}
 .dancer-box{position:absolute;left:50%;bottom:16px;width:116px;height:165px;margin-left:-58px;z-index:5;animation:idleDance 1.2s ease-in-out infinite}
 @keyframes idleDance{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
 .dancer-inner{width:100%;height:100%;transition:transform .85s cubic-bezier(.25,.8,.25,1);transform-origin:center center}
-.act-p0{transform:scaleY(.82) translateY(12px) rotate(4deg)!important}
-.act-p1{transform:rotateY(360deg) scale(1.05)!important}
-.act-p2{transform:translateX(-18px) rotate(-8deg) translateY(-6px)!important}
-.act-p3{transform:translateY(-18px) rotateY(180deg) scale(1.06)!important}
-.act-r0{transform:translateY(-26px) scale(1.06)!important}
-.act-r1{transform:rotate(-14deg) translateX(12px) scale(1.05)!important}
-.act-r2{transform:rotateY(360deg) translateY(-14px) scale(1.07)!important}
-.act-r3{transform:scaleY(.78) translateX(-12px) rotate(10deg)!important}
+.act-p1_0{transform:scaleY(.82) translateY(12px) rotate(4deg)!important}
+.act-p1_1{transform:rotateY(360deg) scale(1.05)!important}
+.act-p1_2{transform:translateX(-18px) rotate(-8deg) translateY(-6px)!important}
+.act-p1_3{transform:translateY(-18px) rotateY(180deg) scale(1.06)!important}
+.act-r1_0{transform:translateY(-26px) scale(1.06)!important}
+.act-r1_1{transform:rotate(-14deg) translateX(12px) scale(1.05)!important}
+.act-r1_2{transform:rotateY(360deg) translateY(-14px) scale(1.07)!important}
+.act-r1_3{transform:scaleY(.78) translateX(-12px) rotate(10deg)!important}
+.act-p2_0{transform:translateY(-28px) rotateY(360deg) scale(1.08)!important}
+.act-p2_1{transform:translateX(20px) rotate(12deg) scale(1.06)!important}
+.act-p2_2{transform:scaleY(.76) translateY(16px) rotateY(180deg)!important}
+.act-p2_3{transform:translateY(-22px) scale(1.1)!important}
+.act-r2_0{transform:translateY(-30px) rotate(-18deg) scale(1.08)!important}
+.act-r2_1{transform:rotateY(360deg) translateX(-16px) scale(1.08)!important}
+.act-r2_2{transform:translateY(-24px) rotate(16deg) scale(1.09)!important}
+.act-r2_3{transform:scaleY(.75) translateY(18px) scale(1.08)!important}
 .aud-layer{position:absolute;top:42px;left:0;right:0;z-index:2}
 .aud-jump{animation:crowdCheer .5s ease}
 @keyframes crowdCheer{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px) scale(1.04)}}
@@ -68,7 +76,6 @@ h1{color:#ffd700;font-size:20px;margin:0 0 10px}
     <div id="sname" style="font-size:11px;color:#f8c8dc;margin-top:4px">Լռելյայն՝ barbie-song.mp3</div>
     <button class="btn" onclick="go()">✨ Բարձրանալ բեմ (24 քայլ)</button>
   </div>
-
   <div id="s2" class="hide">
     <div class="hud"><span id="ph">Մաս 1․ Պարահանդես</span><span id="cnt">Քայլ՝ 0 / 24</span><span id="cmb">Կոմբո՝ 0🔥</span></div>
     <div class="bar"><div class="fill" id="prg"></div></div>
@@ -123,7 +130,6 @@ h1{color:#ffd700;font-size:20px;margin:0 0 10px}
             <circle cx="194" cy="90" r="2.2" fill="#2b1b17"/>
             <circle cx="206" cy="90" r="2.2" fill="#2b1b17"/>
             <circle cx="194.6" cy="89.3" r=".7" fill="#fff"/>
-            <circle cx="194.6" cy="89.3" r=".7" fill="#fff"/>
             <circle cx="206.6" cy="89.3" r=".7" fill="#fff"/>
             <ellipse cx="190" cy="94" rx="2.5" ry="1.4" fill="#ff85a2" opacity=".7"/>
             <ellipse cx="210" cy="94" rx="2.5" ry="1.4" fill="#ff85a2" opacity=".7"/>
@@ -135,7 +141,6 @@ h1{color:#ffd700;font-size:20px;margin:0 0 10px}
         </div>
       </div>
     </div>
-
     <div class="grid" style="margin-top:8px">
       <button class="dbtn" id="b-0" onclick="mv(0)"></button>
       <button class="dbtn" id="b-1" onclick="mv(1)"></button>
@@ -152,20 +157,33 @@ h1{color:#ffd700;font-size:20px;margin:0 0 10px}
     <button class="btn" onclick="resetGame()">🔄 Փորձել մյուս զգեստով</button>
   </div>
 </div>
-
 <script>
 let st=0,cmb=0,exp=-1,busy=false,cfg={d:'pink',s:'#80e5ff',m:'mask'},actx=null;
 
 const styles={
   pink:{
-    prefix:'p',
-    btns:['👑 Թագավորական ռևերանս','💫 Բյուրեղյա պտույտ','🩰 Նրբագեղ վալսի քայլ','🦋 Թիթեռի ճախրանք'],
-    cmds:['Հրաման․ «Թագավորական ռևերանս»','Հրաման․ «Բյուրեղյա պտույտ»','Հրաման․ «Նրբագեղ վալսի քայլ»','Հրաման․ «Թիթեռի ճախրանք»']
+    p1:{
+      prefix:'p1_',
+      btns:['👑 Թագավորական ռևերանս','💫 Բյուրեղյա պտույտ','🩰 Նրբագեղ վալսի քայլ','🦋 Թիթեռի ճախրանք'],
+      cmds:['Հրաման․ «Թագավորական ռևերանս»','Հրաման․ «Բյուրեղյա պտույտ»','Հրաման․ «Նրբագեղ վալսի քայլ»','Հրաման․ «Թիթեռի ճախրանք»']
+    },
+    p2:{
+      prefix:'p2_',
+      btns:['🌟 Աստղային ճախրանք','💖 Ադամանդե սահք','🎀 Կախարդական խոնարհում','✨ Ֆինալային թռիչք'],
+      cmds:['Մաս 2․ «Աստղային ճախրանք»','Մաս 2․ «Ադամանդե սահք»','Մաս 2․ «Կախարդական խոնարհում»','Մաս 2․ «Ֆինալային թռիչք»']
+    }
   },
   red:{
-    prefix:'r',
-    btns:['🌟 Հրացանակիրի թռիչք','⚔️ Սրով ողջույն','🔥 Հաղթական պտույտ','💃 Մարտական խոնարհում'],
-    cmds:['Հրաման․ «Հրացանակիրի թռիչք»','Հրաման․ «Սրով ողջույն»','Հրաման․ «Հաղթական պտույտ»','Հրաման․ «Մարտական խոնարհում»']
+    p1:{
+      prefix:'r1_',
+      btns:['🌟 Հրացանակիրի թռիչք','⚔️ Սրով ողջույն','🔥 Հաղթական պտույտ','💃 Մարտական խոնարհում'],
+      cmds:['Հրաման․ «Հրացանակիրի թռիչք»','Հրաման․ «Սրով ողջույն»','Հրաման․ «Հաղթական պտույտ»','Հրաման․ «Մարտական խոնարհում»']
+    },
+    p2:{
+      prefix:'r2_',
+      btns:['⚡ Կայծակնային թռիչք','🌪️ Հրացանակիրի պտույտ','👑 Թագավորական հարված','🎆 Հաղթական ֆինալ'],
+      cmds:['Մաս 2․ «Կայծակնային թռիչք»','Մաս 2․ «Հրացանակիրի պտույտ»','Մաս 2․ «Թագավորական հարված»','Մաս 2․ «Հաղթական ֆինալ»']
+    }
   }
 };
 
@@ -199,6 +217,12 @@ function loadSong(e){
   }
 }
 
+function updateBtns(){
+  const part=(st>=12)?'p2':'p1';
+  const cs=styles[cfg.d][part];
+  for(let i=0;i<4;i++) document.getElementById('b-'+i).innerText=cs.btns[i];
+}
+
 function go(){
   beep();
   document.getElementById('s1').classList.add('hide');
@@ -208,24 +232,26 @@ function go(){
   document.getElementById('shR').setAttribute('fill',cfg.s);
   document.getElementById('swd').style.display=cfg.m==='sword'?'block':'none';
   document.getElementById('msk').style.display=cfg.m==='sword'?'none':'block';
-  const cs=styles[cfg.d];
-  for(let i=0;i<4;i++) document.getElementById('b-'+i).innerText=cs.btns[i];
   document.getElementById('ph').innerText=cfg.d==='red'?'Մաս 1․ Հրացանակիր':'Մաս 1․ Վալս';
+  updateBtns();
   const bgm=document.getElementById('bgm');
   if(bgm.paused) bgm.play().catch(()=>{});
   nxt();
 }
 
 function nxt(){
-  const all=[0,1,2,3].filter(x=>x!==exp);
+  const part=(st>=12)?'p2':'p1';
+  const list=[0,1,2,3];
+  const all=list.filter(x=>x!==exp);
   exp=all[Math.floor(Math.random()*all.length)];
   document.querySelectorAll('.dbtn').forEach(b=>b.classList.remove('on'));
   document.getElementById('b-'+exp).classList.add('on');
-  document.getElementById('cmd').innerText=styles[cfg.d].cmds[exp];
+  document.getElementById('cmd').innerText=styles[cfg.d][part].cmds[exp];
 }
 
 function sparks(){
-  const s=document.getElementById('stg'),ic=['✨','🌹','👏','💖','👑'];
+  const s=document.getElementById('stg');
+  const ic=['✨','🌹','👏','💖','👑'];
   for(let i=0;i<4;i++){
     const d=document.createElement('div');
     d.className='spark';
@@ -241,16 +267,20 @@ function mv(idx){
   if(busy)return;
   busy=true;
   beep();
+  const part=(st>=12)?'p2':'p1';
   cmb=(idx===exp)?cmb+1:0;
   st++;
   document.getElementById('cnt').innerText=`Քայլ՝ ${st} / 24`;
   document.getElementById('cmb').innerText=`Կոմբո՝ ${cmb}🔥`;
   document.getElementById('prg').style.width=`${(st/24)*100}%`;
-  if(st>12) document.getElementById('ph').innerText='Մաս 2․ Գլխավոր շոու';
-  const cls='act-'+styles[cfg.d].prefix+idx,g=document.getElementById('girl'),a=document.getElementById('aud');
+  
+  const cls='act-'+styles[cfg.d][part].prefix+idx;
+  const g=document.getElementById('girl');
+  const a=document.getElementById('aud');
   g.classList.add(cls);
   a.classList.remove('aud-jump');void a.offsetWidth;a.classList.add('aud-jump');
   sparks();
+  
   setTimeout(()=>{
     g.classList.remove(cls);
     busy=false;
@@ -258,6 +288,10 @@ function mv(idx){
       document.getElementById('s2').classList.add('hide');
       document.getElementById('s3').classList.remove('hide');
     } else {
+      if(st===12){
+        document.getElementById('ph').innerText='Մաս 2․ Գլխավոր շոու';
+        updateBtns();
+      }
       nxt();
     }
   },900);
